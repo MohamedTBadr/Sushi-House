@@ -128,9 +128,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Navigation">
           <a href="admin_dashboard_overview.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-i18n="nav_dash">Dashboard</span></a>
-          <a href="admin_orders.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span><span data-i18n="nav_orders">Orders</span></a>
-          <a href="admin_products_editor.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span><span data-i18n="nav_products">Products</span></a>
-          <a href="admin_categories.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span data-i18n="nav_cats">Categories</span></a>
+          <a href="{{ route('orders.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span><span data-i18n="nav_orders">Orders</span></a>
+          <a href="{{ route('products.create') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span><span data-i18n="nav_products">Products</span></a>
+          <a href="{{ route('categories.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span data-i18n="nav_cats">Categories</span></a>
           <a href="admin_inventory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span><span data-i18n="nav_inv">Inventory</span></a>
           <a href="admin_customers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span data-i18n="nav_cust">Customers</span></a>
           <a href="admin_promotions_coupons.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span><span data-i18n="nav_promo">Promotions</span></a>
@@ -146,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="body-sm" data-i18n="ops_mgr" class="text-body-sm text-secondary-container">Operations Manager</p>
         </div>
         <a href="admin_settings.html" data-i18n="prof_set" class="px-3 py-1.5 text-label-md text-secondary-container hover:text-on-secondary">Profile Settings</a>
-        <a href="sushi_house_sign_in_register.html" data-i18n="logout" class="px-3 py-1.5 text-label-md text-accent hover:underline">Log Out</a>
+        <a href="{{ route('login') }}" data-i18n="logout" class="px-3 py-1.5 text-label-md text-accent hover:underline">Log Out</a>
       </div>
     </aside>
 
@@ -175,7 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
             <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary text-label-md flex items-center justify-center tabular-nums">4</span>
           </button>
-          <a href="admin_products_editor.html" data-i18n="add_prod" class="hidden sm:inline-flex bg-primary text-on-primary px-gutter-md py-2 rounded text-label-md hover:opacity-90">+ Add Product</a>
+          <a href="{{ route('products.create') }}" data-i18n="add_prod" class="hidden sm:inline-flex bg-primary text-on-primary px-gutter-md py-2 rounded text-label-md hover:opacity-90">+ Add Product</a>
         </div>
       </header>
 
@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="xl:col-span-8 bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 overflow-hidden">
             <div class="p-gutter-md border-b border-border dark:border-outline/30 flex items-center justify-between">
               <h2 data-i18n="recent_orders" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Recent Orders</h2>
-              <a href="admin_orders.html" data-i18n="view_all" class="text-label-md text-primary dark:text-accent hover:underline">View All Orders</a>
+              <a href="{{ route('orders.index') }}" data-i18n="view_all" class="text-label-md text-primary dark:text-accent hover:underline">View All Orders</a>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-start border-collapse">

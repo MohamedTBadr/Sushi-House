@@ -203,7 +203,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="submit" data-i18n="btn_update_pw" class="w-full bg-primary text-on-primary py-3 rounded text-label-lg hover:opacity-90">Update Password</button>
         </form>
 
-        <a href="sushi_house_home.html" data-design-text-token="label-md" data-i18n="return_home" class="text-label-md text-on-surface-variant dark:text-secondary-container hover:text-primary dark:hover:text-accent text-center">← Return to Sushi House</a>
+        <a href="{{ url('/') }}" data-design-text-token="label-md" data-i18n="return_home" class="text-label-md text-on-surface-variant dark:text-secondary-container hover:text-primary dark:hover:text-accent text-center">← Return to Sushi House</a>
       </div>
     </div>
   </div>

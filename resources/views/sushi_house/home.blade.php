@@ -118,14 +118,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Customer Header Shell -->
     <header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-on-secondary-container border-b border-border dark:border-outline/30">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
-        <a href="sushi_house_home.html" class="flex items-center gap-gutter-sm">
+        <a href="{{ url('/') }}" class="flex items-center gap-gutter-sm">
           <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">寿</span>
           <span data-design-text-token="headline-sm" data-i18n="brand" class="font-headline text-headline-sm text-on-surface dark:text-on-secondary">Sushi House</span>
         </a>
 
         <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
-          <a href="sushi_house_home.html" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Home</a>
-          <a href="sushi_house_menu.html" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Menu</a>
+          <a href="{{ url('/') }}" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Home</a>
+          <a href="{{ route('products.index') }}" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Menu</a>
           <a href="sushi_house_about_us.html" data-design-text-token="label-lg" data-i18n="nav_about" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">About Us</a>
           <a href="sushi_house_contact_us.html" data-design-text-token="label-lg" data-i18n="nav_contact" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Contact</a>
         </nav>
@@ -137,14 +137,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
-          <a href="sushi_house_menu.html" aria-label="Search menu" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
+          <a href="{{ route('products.index') }}" aria-label="Search menu" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
           </a>
-          <a href="sushi_house_shopping_cart.html" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
+          <a href="{{ route('carts.index') }}" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
             <span id="header-cart-count" data-design-text-token="label-md" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary text-label-md flex items-center justify-center tabular-nums">3</span>
           </a>
-          <a href="sushi_house_my_account.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 transition-colors duration-state-change">
+          <a href="{{ route('orders.index') }}" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
             <span data-design-text-token="label-lg" data-i18n="nav_account" class="text-label-lg">Account</span>
           </a>
@@ -154,11 +154,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
       <div id="mobile-nav-panel" hidden class="md:hidden border-t border-border dark:border-outline/30 bg-surface-container-lowest dark:bg-on-secondary-container px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="sushi_house_home.html" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-primary dark:text-accent py-2">Home</a>
-        <a href="sushi_house_menu.html" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Menu</a>
+        <a href="{{ url('/') }}" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-primary dark:text-accent py-2">Home</a>
+        <a href="{{ route('products.index') }}" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Menu</a>
         <a href="sushi_house_about_us.html" data-design-text-token="label-lg" data-i18n="nav_about" class="text-label-lg text-on-surface dark:text-on-secondary py-2">About Us</a>
         <a href="sushi_house_contact_us.html" data-design-text-token="label-lg" data-i18n="nav_contact" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Contact</a>
-        <a href="sushi_house_sign_in_register.html" data-design-text-token="label-lg" data-i18n="nav_signin" class="text-label-lg text-on-surface dark:text-on-secondary py-2 border-t border-border dark:border-outline/30">Sign In / Register</a>
+        <a href="{{ route('login') }}" data-design-text-token="label-lg" data-i18n="nav_signin" class="text-label-lg text-on-surface dark:text-on-secondary py-2 border-t border-border dark:border-outline/30">Sign In / Register</a>
       </div>
     </header>
 
@@ -174,7 +174,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Line-caught Toyosu seafood, warm seasoned akazu rice, and seasonal omakase sets handcrafted by our master itamae and delivered to your table within 35 minutes.
           </p>
           <div class="flex flex-wrap items-center gap-gutter-md">
-            <a href="sushi_house_menu.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3.5 rounded hover:opacity-90 transition-opacity duration-state-change">
+            <a href="{{ route('products.index') }}" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3.5 rounded hover:opacity-90 transition-opacity duration-state-change">
               <span data-design-text-token="label-lg" data-i18n="hero_cta_primary" class="text-label-lg">Explore Menu</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
@@ -216,33 +216,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 data-design-text-token="headline-lg" data-i18n="cat_heading" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface dark:text-on-secondary">Popular Categories</h2>
             <p data-design-text-token="body-md" data-i18n="cat_sub" class="text-body-md text-on-surface-variant dark:text-secondary-container">Explore eight traditional and signature sushi collections.</p>
           </div>
-          <a href="sushi_house_menu.html" data-design-text-token="label-lg" class="text-label-lg text-primary dark:text-accent hover:underline inline-flex items-center gap-gutter-xs">
+          <a href="{{ route('products.index') }}" data-design-text-token="label-lg" class="text-label-lg text-primary dark:text-accent hover:underline inline-flex items-center gap-gutter-xs">
             <span data-i18n="cat_view_all">View Full Menu</span> <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
           </a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-          <a href="sushi_house_menu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
+          <a href="{{ route('products.index') }}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
             <div>
               <h3 data-design-text-token="title-lg" data-i18n="cat_nigiri" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Nigiri</h3>
               <p data-design-text-token="body-sm" data-i18n="cat_nigiri_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">12 hand-pressed cuts</p>
             </div>
             <span class="material-symbols-outlined text-primary dark:text-accent" aria-hidden="true">arrow_forward</span>
           </a>
-          <a href="sushi_house_menu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
+          <a href="{{ route('products.index') }}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
             <div>
               <h3 data-design-text-token="title-lg" data-i18n="cat_sashimi" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Sashimi</h3>
               <p data-design-text-token="body-sm" data-i18n="cat_sashimi_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">9 chilled seafood cuts</p>
             </div>
             <span class="material-symbols-outlined text-primary dark:text-accent" aria-hidden="true">arrow_forward</span>
           </a>
-          <a href="sushi_house_menu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
+          <a href="{{ route('products.index') }}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
             <div>
               <h3 data-design-text-token="title-lg" data-i18n="cat_special" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Special Rolls</h3>
               <p data-design-text-token="body-sm" data-i18n="cat_special_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">10 house creations</p>
             </div>
             <span class="material-symbols-outlined text-primary dark:text-accent" aria-hidden="true">arrow_forward</span>
           </a>
-          <a href="sushi_house_menu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
+          <a href="{{ route('products.index') }}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-lg hover:border-primary dark:hover:border-accent transition-colors duration-state-change flex items-center justify-between gap-gutter-md h-full">
             <div>
               <h3 data-design-text-token="title-lg" data-i18n="cat_sets" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Sushi Sets</h3>
               <p data-design-text-token="body-sm" data-i18n="cat_sets_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">6 curated tasting boxes</p>
@@ -371,7 +371,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p data-design-text-token="body-md" data-i18n="offer_desc" class="text-body-md text-secondary-container max-w-prose">Order any Chef&#39;s Combo or Sushi Set over $50 before 9:00 PM and apply code OMAKASE15 at checkout.</p>
           </div>
           <div class="lg:col-span-4 flex lg:justify-end">
-            <a href="sushi_house_menu.html" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3 rounded hover:opacity-90 transition-opacity duration-state-change">
+            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3 rounded hover:opacity-90 transition-opacity duration-state-change">
               <span data-design-text-token="label-lg" data-i18n="offer_cta" class="text-label-lg">Order Tasting Sets</span>
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
             </a>
@@ -444,7 +444,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col gap-gutter-xs">
           <h3 data-design-text-token="title-sm" data-i18n="footer_explore" class="text-title-sm text-on-secondary mb-gutter-xs">Explore</h3>
-          <a href="sushi_house_menu.html" data-design-text-token="body-sm" data-i18n="footer_menu" class="text-body-sm text-secondary-container hover:text-on-secondary">Full Menu</a>
+          <a href="{{ route('products.index') }}" data-design-text-token="body-sm" data-i18n="footer_menu" class="text-body-sm text-secondary-container hover:text-on-secondary">Full Menu</a>
           <a href="sushi_house_about_us.html" data-design-text-token="body-sm" data-i18n="footer_story" class="text-body-sm text-secondary-container hover:text-on-secondary">Our Story</a>
           <a href="sushi_house_order_tracking.html" data-design-text-token="body-sm" data-i18n="footer_track" class="text-body-sm text-secondary-container hover:text-on-secondary">Track Order</a>
         </div>

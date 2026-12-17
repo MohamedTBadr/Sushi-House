@@ -123,9 +123,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <nav class="flex flex-col gap-gutter-xs">
           <a href="admin_dashboard_overview.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-i18n="nav_dash">Dashboard</span></a>
-          <a href="admin_orders.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span><span data-i18n="nav_orders">Orders</span></a>
-          <a href="admin_products_editor.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span><span data-i18n="nav_products">Products</span></a>
-          <a href="admin_categories.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span data-i18n="nav_cats">Categories</span></a>
+          <a href="{{ route('orders.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span><span data-i18n="nav_orders">Orders</span></a>
+          <a href="{{ route('products.create') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span><span data-i18n="nav_products">Products</span></a>
+          <a href="{{ route('categories.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span data-i18n="nav_cats">Categories</span></a>
           <a href="admin_inventory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span><span data-i18n="nav_inv">Inventory</span></a>
           <a href="admin_customers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span data-i18n="nav_cust">Customers</span></a>
           <a href="admin_promotions_coupons.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span><span data-i18n="nav_promo">Promotions</span></a>
@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex-1 flex flex-col min-w-0">
       <header class="bg-surface-container-lowest dark:bg-on-secondary-container border-b border-border dark:border-outline/30 px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <a href="admin_orders.html" data-i18n="back_orders" class="text-label-md text-on-surface-variant dark:text-secondary-container hover:text-primary dark:hover:text-accent">← Orders</a>
+          <a href="{{ route('orders.index') }}" data-i18n="back_orders" class="text-label-md text-on-surface-variant dark:text-secondary-container hover:text-primary dark:hover:text-accent">← Orders</a>
           <h1 class="font-headline text-title-lg text-on-surface dark:text-on-secondary tabular-nums">Order #SH-4829</h1>
           <span id="order-status-pill" data-i18n="st_prep" class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container text-label-md">Preparing</span>
         </div>

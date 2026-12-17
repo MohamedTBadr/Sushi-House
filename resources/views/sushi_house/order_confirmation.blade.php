@@ -155,7 +155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
             <span data-design-text-token="label-lg" data-i18n="track_order" class="text-label-lg">Track Order</span>
           </a>
-          <a href="sushi_house_home.html" class="inline-flex items-center gap-gutter-sm bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary border border-border dark:border-outline/40 px-gutter-lg py-3 rounded hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20">
+          <a href="{{ url('/') }}" class="inline-flex items-center gap-gutter-sm bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary border border-border dark:border-outline/40 px-gutter-lg py-3 rounded hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20">
             <span data-design-text-token="label-lg" data-i18n="back_home" class="text-label-lg">Back to Home</span>
           </a>
         </div>

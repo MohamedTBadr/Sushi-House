@@ -118,7 +118,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Focused Task Flow Header -->
     <header class="bg-surface-container-lowest dark:bg-on-secondary-container border-b border-border dark:border-outline/30">
       <div class="max-w-6xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-sm">
-        <a href="sushi_house_shopping_cart.html" class="inline-flex items-center gap-gutter-xs text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">
+        <a href="{{ route('carts.index') }}" class="inline-flex items-center gap-gutter-xs text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-lg" data-i18n="back_bag">Back to Bag</span>
         </a>

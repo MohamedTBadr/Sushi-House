@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Identity;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
+use App\Models\Identity\User;
 #[Fillable(['name']) ]
 class Role extends Model
 {

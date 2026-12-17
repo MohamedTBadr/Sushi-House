@@ -118,13 +118,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Customer Header Shell -->
     <header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-on-secondary-container border-b border-border dark:border-outline/30">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
-        <a href="sushi_house_home.html" class="flex items-center gap-gutter-sm">
+        <a href="{{ url('/') }}" class="flex items-center gap-gutter-sm">
           <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">寿</span>
           <span data-design-text-token="headline-sm" data-i18n="brand" class="font-headline text-headline-sm text-on-surface dark:text-on-secondary">Sushi House</span>
         </a>
         <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
-          <a href="sushi_house_home.html" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Home</a>
-          <a href="sushi_house_menu.html" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Menu</a>
+          <a href="{{ url('/') }}" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Home</a>
+          <a href="{{ route('products.index') }}" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Menu</a>
           <a href="sushi_house_about_us.html" data-design-text-token="label-lg" data-i18n="nav_about" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">About Us</a>
           <a href="sushi_house_contact_us.html" data-design-text-token="label-lg" data-i18n="nav_contact" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Contact</a>
         </nav>
@@ -135,11 +135,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
-          <a href="sushi_house_shopping_cart.html" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary flex items-center justify-center">
+          <a href="{{ route('carts.index') }}" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary flex items-center justify-center">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
             <span id="header-cart-count" data-design-text-token="label-md" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary text-label-md flex items-center justify-center tabular-nums">3</span>
           </a>
-          <a href="sushi_house_my_account.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary">
+          <a href="{{ route('orders.index') }}" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
             <span data-design-text-token="label-lg" data-i18n="nav_account" class="text-label-lg">Account</span>
           </a>
@@ -149,7 +149,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl">
       <nav aria-label="Breadcrumb" class="mb-gutter-lg flex items-center gap-gutter-xs text-label-md text-on-surface-variant dark:text-secondary-container">
-        <a href="sushi_house_menu.html" data-i18n="nav_menu" class="hover:text-primary dark:hover:text-accent">Menu</a>
+        <a href="{{ route('products.index') }}" data-i18n="nav_menu" class="hover:text-primary dark:hover:text-accent">Menu</a>
         <span>/</span>
         <span data-i18n="cat_nigiri">Nigiri</span>
         <span>/</span>

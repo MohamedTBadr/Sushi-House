@@ -118,13 +118,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Customer Header Shell -->
     <header class="sticky top-0 z-40 bg-surface-container-lowest dark:bg-on-secondary-container border-b border-border dark:border-outline/30">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
-        <a href="sushi_house_home.html" class="flex items-center gap-gutter-sm">
+        <a href="{{ url('/') }}" class="flex items-center gap-gutter-sm">
           <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">寿</span>
           <span data-design-text-token="headline-sm" data-i18n="brand" class="font-headline text-headline-sm text-on-surface dark:text-on-secondary">Sushi House</span>
         </a>
         <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
-          <a href="sushi_house_home.html" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Home</a>
-          <a href="sushi_house_menu.html" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Menu</a>
+          <a href="{{ url('/') }}" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Home</a>
+          <a href="{{ route('products.index') }}" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent border-b-2 border-primary dark:border-accent py-1">Menu</a>
           <a href="sushi_house_about_us.html" data-design-text-token="label-lg" data-i18n="nav_about" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">About Us</a>
           <a href="sushi_house_contact_us.html" data-design-text-token="label-lg" data-i18n="nav_contact" class="text-label-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent transition-colors duration-state-change">Contact</a>
         </nav>
@@ -135,14 +135,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span id="theme-toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
           </button>
-          <a href="sushi_house_menu.html" aria-label="Search menu" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
+          <a href="{{ route('products.index') }}" aria-label="Search menu" class="w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
           </a>
-          <a href="sushi_house_shopping_cart.html" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
+          <a href="{{ route('carts.index') }}" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 flex items-center justify-center transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
             <span id="header-cart-count" data-design-text-token="label-md" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary text-label-md flex items-center justify-center tabular-nums">3</span>
           </a>
-          <a href="sushi_house_my_account.html" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 transition-colors duration-state-change">
+          <a href="{{ route('orders.index') }}" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-secondary text-on-surface dark:text-on-secondary hover:bg-surface-container-low dark:hover:bg-on-surface-variant/20 transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
             <span data-design-text-token="label-lg" data-i18n="nav_account" class="text-label-lg">Account</span>
           </a>
@@ -152,11 +152,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
       <div id="mobile-nav-panel" hidden class="md:hidden border-t border-border dark:border-outline/30 bg-surface-container-lowest dark:bg-on-secondary-container px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
-        <a href="sushi_house_home.html" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Home</a>
-        <a href="sushi_house_menu.html" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent py-2">Menu</a>
+        <a href="{{ url('/') }}" data-design-text-token="label-lg" data-i18n="nav_home" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Home</a>
+        <a href="{{ route('products.index') }}" data-design-text-token="label-lg" data-i18n="nav_menu" class="text-label-lg text-primary dark:text-accent py-2">Menu</a>
         <a href="sushi_house_about_us.html" data-design-text-token="label-lg" data-i18n="nav_about" class="text-label-lg text-on-surface dark:text-on-secondary py-2">About Us</a>
         <a href="sushi_house_contact_us.html" data-design-text-token="label-lg" data-i18n="nav_contact" class="text-label-lg text-on-surface dark:text-on-secondary py-2">Contact</a>
-        <a href="sushi_house_my_account.html" data-design-text-token="label-lg" data-i18n="nav_account" class="text-label-lg text-on-surface dark:text-on-secondary py-2 border-t border-border dark:border-outline/30">Account</a>
+        <a href="{{ route('orders.index') }}" data-design-text-token="label-lg" data-i18n="nav_account" class="text-label-lg text-on-surface dark:text-on-secondary py-2 border-t border-border dark:border-outline/30">Account</a>
       </div>
     </header>
 
@@ -167,185 +167,76 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <!-- Search, Price Filter & Sort Bar -->
-      <div class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-md mb-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
-        <div class="md:col-span-5 relative flex items-center">
+      <!-- Search & Filter Bar -->
+      <form method="GET" action="{{ route('products.index') }}" class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 p-gutter-md mb-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+        <div class="md:col-span-6 relative flex items-center">
           <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant dark:text-secondary-container text-title-lg pointer-events-none">search</span>
-          <input id="menu-search" type="search" placeholder="Search salmon, otoro, dragon roll..." class="w-full rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface dark:text-on-secondary placeholder:text-on-surface-variant dark:placeholder:text-secondary-container focus:border-primary focus:ring-1 focus:ring-primary">
+          <input id="menu-search" name="search" type="search" value="{{ request('search') }}" placeholder="Search salmon, otoro, dragon roll..." class="w-full rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface dark:text-on-secondary placeholder:text-on-surface-variant dark:placeholder:text-secondary-container focus:border-primary focus:ring-1 focus:ring-primary">
         </div>
         <div class="md:col-span-4 flex items-center gap-gutter-sm">
-          <label for="price-filter" data-design-text-token="label-md" data-i18n="label_price" class="text-label-md text-on-surface-variant dark:text-secondary-container shrink-0">Price:</label>
-          <select id="price-filter" class="w-full rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-gutter-md py-2.5 text-body-md text-on-surface dark:text-on-secondary focus:border-primary focus:ring-1 focus:ring-primary">
-            <option value="all" data-i18n="price_all">All Prices</option>
-            <option value="under20" data-i18n="price_under20">Under $20</option>
-            <option value="20to40" data-i18n="price_20to40">$20 – $40</option>
-            <option value="over40" data-i18n="price_over40">$40+</option>
+          <label for="category-filter" class="text-label-md text-on-surface-variant dark:text-secondary-container shrink-0">Category:</label>
+          <select id="category-filter" name="category" class="w-full rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-gutter-md py-2.5 text-body-md text-on-surface dark:text-on-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="">All Categories</option>
+            @foreach ($categories as $cat)
+              <option value="{{ $cat->id }}" @selected(request('category') === $cat->id)>{{ $cat->name }}</option>
+            @endforeach
           </select>
         </div>
-        <div class="md:col-span-3 flex items-center gap-gutter-sm">
-          <label for="sort-select" data-design-text-token="label-md" data-i18n="label_sort" class="text-label-md text-on-surface-variant dark:text-secondary-container shrink-0">Sort:</label>
-          <select id="sort-select" class="w-full rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-gutter-md py-2.5 text-body-md text-on-surface dark:text-on-secondary focus:border-primary focus:ring-1 focus:ring-primary">
-            <option value="popular" data-i18n="sort_pop">Popularity</option>
-            <option value="price-asc" data-i18n="sort_asc">Price: Low to High</option>
-            <option value="price-desc" data-i18n="sort_desc">Price: High to Low</option>
-            <option value="newest" data-i18n="sort_new">Newest</option>
-          </select>
+        <div class="md:col-span-2 flex items-center gap-gutter-sm">
+          <button type="submit" class="w-full bg-primary text-on-primary px-gutter-md py-2.5 rounded text-label-lg hover:opacity-90">Filter</button>
         </div>
-      </div>
+      </form>
 
       <!-- Category Pills -->
       <div class="flex flex-wrap items-center gap-gutter-sm mb-gutter-xl" role="tablist" aria-label="Sushi categories">
-        <button type="button" data-cat="all" data-i18n="cat_all" class="cat-pill px-4 py-2 rounded-full bg-primary text-on-primary text-label-lg transition-colors duration-state-change">All Sushi</button>
-        <button type="button" data-cat="nigiri" data-i18n="cat_nigiri" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Nigiri</button>
-        <button type="button" data-cat="sashimi" data-i18n="cat_sashimi" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Sashimi</button>
-        <button type="button" data-cat="maki" data-i18n="cat_maki" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Maki Rolls</button>
-        <button type="button" data-cat="uramaki" data-i18n="cat_uramaki" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Uramaki</button>
-        <button type="button" data-cat="special" data-i18n="cat_special" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Special Rolls</button>
-        <button type="button" data-cat="sets" data-i18n="cat_sets" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Sushi Sets</button>
-        <button type="button" data-cat="combos" data-i18n="cat_combos" class="cat-pill px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary text-label-lg transition-colors duration-state-change">Combos</button>
+        <a href="{{ route('products.index') }}" class="px-4 py-2 rounded-full {{ !request('category') ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary' }} text-label-lg transition-colors duration-state-change">All Sushi</a>
+        @foreach ($categories as $cat)
+          <a href="{{ route('products.index', array_merge(request()->except('page'), ['category' => $cat->id])) }}" class="px-4 py-2 rounded-full {{ request('category') === $cat->id ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary hover:border-primary' }} text-label-lg transition-colors duration-state-change">{{ $cat->name }}</a>
+        @endforeach
       </div>
 
       <!-- Product Grid -->
       <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-        <article data-cat="nigiri" data-price="18" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjeFh2ljvdkaU7jLBgT8ExngHvEd0tzlbUxx4zFU6IwLB4EKw_FIf3tWPTbh84vOinO2Hd5VagspoEVnLgpdxY0URtqXOQAfT6hWmojoSXh0RfFwtDlQ8vd20yGL4suvkLsCfICh_kl68SYmiABlMTgQrOgolhB9YOJ-6k4BLZQu4CA1SScdseMGqFl7IYtKe-x0-6O7ZC9HxCHk8Wk0vyrP2iWQDnHEC46p4nFnr_U37TGDPf" alt="Otoro Bluefin Nigiri" class="w-full h-full object-cover">
-            <span data-design-text-token="label-md" data-i18n="badge_bestseller" class="absolute top-3 left-3 bg-accent text-on-accent px-3 py-1 rounded-full text-label-md">Bestseller</span>
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_otoro" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Otoro Bluefin Nigiri</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$18.00</span>
+        @forelse ($products as $product)
+          <article class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
+            <a href="{{ route('products.show', $product->id) }}" class="relative block aspect-[4/3] overflow-hidden bg-surface-container">
+              @if ($product->image)
+                <img src="{{ $product->image }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+              @endif
+              @if ($product->is_featured)
+                <span class="absolute top-3 left-3 bg-accent text-on-accent px-3 py-1 rounded-full text-label-md">Featured</span>
+              @endif
+            </a>
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <a href="{{ route('products.show', $product->id) }}" class="text-title-md text-on-surface dark:text-on-secondary hover:text-primary">{{ $product->name }}</a>
+                <span class="text-title-md text-primary tabular-nums shrink-0">{{ number_format($product->price, 2) }} EGP</span>
+              </div>
+              @if ($product->category)
+                <span class="text-label-sm text-on-surface-variant dark:text-secondary-container">{{ $product->category->name }}</span>
+              @endif
+              <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">{{ $product->description }}</p>
+              <form method="POST" action="{{ route('carts.store') }}" class="mt-auto">
+                @csrf
+                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" @disabled(!$product->is_available) class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90 disabled:opacity-50">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                  <span class="text-label-lg">{{ $product->is_available ? 'Add to Cart' : 'Unavailable' }}</span>
+                </button>
+              </form>
             </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_otoro_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">2 pcs · Prime fatty bluefin belly brushed with nikiri soy glaze.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">4.9</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_in" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">In Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Otoro Bluefin Nigiri&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
+          </article>
+        @empty
+          <div class="col-span-full text-center py-12 text-on-surface-variant dark:text-secondary-container">
+            No products found.
           </div>
-        </article>
-
-        <article data-cat="sashimi" data-price="34" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1g4BMz-AmltqSS0_xSAZNvqb7uIGwGUBqsNYUAUwLiEa-u0crVp_1DDpMXu8Sqinb-1MOmK9sAxpCQF81MgaHW96EHVdelDEJPT3F1d-i1AFiE0VGTkZrj5rC9EnZ5Hf5AzmnIDhZNHlwYxyFHCBUtJToQ0i7m2Hj4xMiX6C10SPHXwiCAsFQlPJUCVMcYbmoT8zzOkeNg02jsdaBzG9ZBmXdqC9FOqDV8NSlkk3gfLMvCvvLEkhFSg" alt="Imperial Sashimi Trio" class="w-full h-full object-cover">
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_sashimi" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Imperial Sashimi Trio</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$34.00</span>
-            </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_sashimi_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">9 pcs · Wild salmon, yellowtail hamachi, and Hokkaido scallop.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">4.8</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_in" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">In Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Imperial Sashimi Trio&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
-          </div>
-        </article>
-
-        <article data-cat="special" data-price="22" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4llyZYpTOMppOXR-X7YWHGbu69ah5oevMx3eNcx0gI208q_k79LE3N_Wk_OQcUUYuqsE0bHjIB-WoTfbs4QKKSzywi1lACY5_7RSctZWsQRlcKrHeFB3iWYBMtG6t6-aaCmwy24gjZa2YcYKBpvw5KTiXZbCerBAvW7FFnqX4ZRfKDsXGCTIJw8J38OZUZPGNsxn39ANHxmxjluVUmAAB88RoIbaMh56nbzXVgN8-DHEyeLDljjQBx9k" alt="Kyoto Dragon Roll" class="w-full h-full object-cover">
-            <span data-design-text-token="label-md" data-i18n="badge_bestseller" class="absolute top-3 left-3 bg-accent text-on-accent px-3 py-1 rounded-full text-label-md">Bestseller</span>
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_dragon" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Kyoto Dragon Roll</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$22.00</span>
-            </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_dragon_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">8 pcs · Crispy prawn tempura, sliced avocado, and roasted unagi tare.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">4.9</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_in" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">In Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Kyoto Dragon Roll&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
-          </div>
-        </article>
-
-        <article data-cat="uramaki" data-price="16.5" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNlImxoDmirjWw70F3ib2j6OKQvZ9Y5yHfhFm_UlUwkp0YAq9hnR10knTj02sObUs9RzWFjChgiWhVgw0KCqVQivgJlgMIdjIuunTIPPCxbSA2OrAQwGdXhf3-805RW9FNjWXq9nkLLvGw42NzPUOid0Re8nUuLExZpM_dhYRTs6SzHKpfKqLHWrlcFxZUi3tdrKrZiD3yTsBeGPT5Cf7KhBqMh0nBOu1xENR9WeDDwpcNrWhEByW37Fu5_vfQ2Xs" alt="Salmon Avocado Uramaki" class="w-full h-full object-cover">
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_salmon" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Salmon Avocado Uramaki</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$16.50</span>
-            </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_salmon_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">8 pcs · Wild Scottish salmon, avocado, cucumber, and orange tobiko.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">4.7</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_in" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">In Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Salmon Avocado Uramaki&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
-          </div>
-        </article>
-
-        <article data-cat="sets" data-price="64" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA076FeLkyFMHPOdowIM64yoStZILFxLs78WH0ucTHqvdS-wAccVxBFbu36AGIfzCHDafQIjNeI1ZyC-l5IhQtlHRne20CC7HaBEkTwtI6fTwOSkR1S62qEeaGXqyQ3yoiCyBl-CbRReGiVWtucUKuKExy-7_qPY5qm_cwIFRPxZuCulPnsxc96-Hm4Yb5bLq8P6iVSJDWAdpVUzfmQdQMkkYw0VRjut1ptGdRPXdIQTZSq2130" alt="Chef&#39;s Omakase Box" class="w-full h-full object-cover">
-            <span data-design-text-token="label-md" data-i18n="badge_signature" class="absolute top-3 left-3 bg-accent text-on-accent px-3 py-1 rounded-full text-label-md">Signature</span>
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_omakase" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Chef&#39;s Omakase Box</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$64.00</span>
-            </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_omakase_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">16 pcs · Curated nigiri, sashimi, and seasonal uni tasting box.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">5.0</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_in" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">In Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Chef Omakase Box&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
-          </div>
-        </article>
-
-        <article data-cat="combos" data-price="42" class="product-card bg-surface-container-lowest dark:bg-on-secondary-container rounded-xl border border-border dark:border-outline/30 overflow-hidden shadow-sm flex flex-col justify-between h-full">
-          <a href="sushi_house_product_details.html" class="relative block aspect-[4/3] overflow-hidden">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4llyZYpTOMppOXR-X7YWHGbu69ah5oevMx3eNcx0gI208q_k79LE3N_Wk_OQcUUYuqsE0bHjIB-WoTfbs4QKKSzywi1lACY5_7RSctZWsQRlcKrHeFB3iWYBMtG6t6-aaCmwy24gjZa2YcYKBpvw5KTiXZbCerBAvW7FFnqX4ZRfKDsXGCTIJw8J38OZUZPGNsxn39ANHxmxjluVUmAAB88RoIbaMh56nbzXVgN8-DHEyeLDljjQBx9k" alt="Tokyo Evening Combo" class="w-full h-full object-cover">
-          </a>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
-            <div class="flex items-start justify-between gap-gutter-sm">
-              <a href="sushi_house_product_details.html" data-design-text-token="title-lg" data-i18n="prod_combo" class="font-headline text-title-lg text-on-surface dark:text-on-secondary hover:text-primary dark:hover:text-accent">Tokyo Evening Combo</a>
-              <span data-design-text-token="title-md" class="text-title-md text-primary dark:text-accent tabular-nums">$42.00</span>
-            </div>
-            <p data-design-text-token="body-sm" data-i18n="prod_combo_desc" class="text-body-sm text-on-surface-variant dark:text-secondary-container">14 pcs · Dragon roll, 6 pcs salmon nigiri, and miso soup.</p>
-            <div class="flex items-center justify-between text-label-md">
-              <span class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-accent text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> <span class="tabular-nums">4.8</span></span>
-              <span data-design-text-token="label-md" data-i18n="stock_low" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">Low Stock</span>
-            </div>
-            <button type="button" onclick="addMenuCart(&#39;Tokyo Evening Combo&#39;)" class="mt-auto w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded hover:opacity-90">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
-              <span data-design-text-token="label-lg" data-i18n="add_to_cart" class="text-label-lg">Add to Cart</span>
-            </button>
-          </div>
-        </article>
+        @endforelse
       </div>
 
       <!-- Pagination -->
-      <div class="mt-gutter-xl flex items-center justify-between border-t border-border dark:border-outline/30 pt-gutter-lg">
-        <p data-design-text-token="body-sm" data-i18n="pagination_info" class="text-body-sm text-on-surface-variant dark:text-secondary-container">Showing 1–6 of 28 dishes</p>
-        <div class="flex items-center gap-gutter-sm">
-          <button type="button" disabled data-i18n="prev" class="px-3 py-1.5 rounded border border-border dark:border-outline/40 text-label-md text-on-surface-variant dark:text-secondary-container opacity-50">Previous</button>
-          <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary text-label-md tabular-nums">1</button>
-          <button type="button" class="px-3 py-1.5 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-on-secondary-container text-on-surface dark:text-on-secondary text-label-md tabular-nums hover:border-primary">2</button>
-          <button type="button" class="px-3 py-1.5 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-on-secondary-container text-on-surface dark:text-on-secondary text-label-md tabular-nums hover:border-primary">3</button>
-          <button type="button" data-i18n="next" class="px-3 py-1.5 rounded border border-border dark:border-outline/40 bg-surface-container-lowest dark:bg-on-secondary-container text-on-surface dark:text-on-secondary text-label-md hover:border-primary">Next</button>
-        </div>
+      <div class="mt-gutter-xl border-t border-border dark:border-outline/30 pt-gutter-lg">
+        {{ $products->links() }}
       </div>
     </main>
 
