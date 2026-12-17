@@ -12,6 +12,7 @@ Route::get('/', function () {
     return view('sushi_house.home');
 });
 
+
 // Authentication routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
