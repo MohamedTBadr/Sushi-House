@@ -3,10 +3,13 @@ namespace App\Http\Controllers;
 
 
 
-use App\Models\User;
+use App\Models\Identity\Role;
+use App\Models\Identity\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -67,6 +70,36 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleCallback(Request $request)
+    {
+        $googleUser = Socialite::driver('google')->user();
+
+        $user = User::where('email', $googleUser->getEmail())->first();
+
+        if (!$user) {
+            $customerRole = Role::where('name', 'customer')->first();
+
+            $user = User::create([
+                'id' => (string) Str::uuid(),
+                'name' => $googleUser->getName() ?? $googleUser->getNickname() ?? 'Customer',
+                'email' => $googleUser->getEmail(),
+                'password' => Hash::make(Str::random(32)),
+                'role_id' => $customerRole?->id,
+                'is_active' => true,
+            ]);
+        }
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/');
     }
 
 }

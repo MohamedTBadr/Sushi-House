@@ -178,6 +178,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="submit" data-i18n="btn_create" class="w-full bg-primary text-on-primary py-3 rounded text-label-lg hover:opacity-90">Create Account</button>
         </form>
 
+        <div class="mt-gutter-md pt-gutter-md border-t border-border dark:border-outline/30">
+          <a href="{{ route('auth.google') }}" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary text-on-surface dark:text-on-secondary hover:border-primary text-label-lg">
+            <span>Continue with Google</span>
+          </a>
+        </div>
+
         <!-- Forgot Password -->
         <form id="tab-forgot" hidden onsubmit="event.preventDefault();" class="auth-panel flex flex-col gap-gutter-md">
           <h1 data-design-text-token="headline-md" data-i18n="forgot_title" class="font-headline text-headline-md text-on-surface dark:text-on-secondary">Forgot Password</h1>
