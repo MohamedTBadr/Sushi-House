@@ -183,12 +183,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Date Filters -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-wrap gap-gutter-xs">
-            <button type="button" data-i18n="flt_today" class="px-3 py-1.5 rounded bg-secondary dark:bg-primary text-on-secondary dark:text-on-primary text-label-md">Today</button>
-            <button type="button" data-i18n="flt_7d" class="px-3 py-1.5 rounded bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary text-label-md">Last 7 Days</button>
-            <button type="button" data-i18n="flt_30d" class="px-3 py-1.5 rounded bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary text-label-md">Last 30 Days</button>
-            <button type="button" data-i18n="flt_year" class="px-3 py-1.5 rounded bg-surface-container-lowest dark:bg-on-secondary-container border border-border dark:border-outline/40 text-on-surface dark:text-on-secondary text-label-md">This Year</button>
-          </div>
-          <span data-design-text-token="body-sm" data-i18n="updated_at" class="text-body-sm text-on-surface-variant dark:text-secondary-container tabular-nums">Updated Dec 16, 2026 · 4:21 PM</span>
+            <span  data-i18n="flt_today" class="px-3 py-1.5 rounded bg-secondary dark:bg-primary text-on-secondary dark:text-on-primary text-label-md"> {{ date("H D M Y ") }}</span>
+             </div>
+          <span data-design-text-token="body-sm" data-i18n="updated_at" class="text-body-sm text-on-surface-variant dark:text-secondary-container tabular-nums">{{ date("H D M Y ") }}</span>
         </div>
 
         <!-- 6 KPI Cards -->
@@ -196,32 +193,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_rev" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Revenue</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+14.2%</span></div>
             <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ number_format($totalRevenue, 2) }} EGP</p>
-            <p data-i18n="kpi_rev_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. $130,400 previous period</p>
+            <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">All-time store revenue</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_today" class="text-label-md text-on-surface-variant dark:text-secondary-container">Today&#39;s Revenue</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+8.6%</span></div>
-            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">$3,842.50</p>
-            <p data-i18n="kpi_today_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. $3,538 yesterday</p>
+            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ number_format($todayRevenue, 2) }} EGP</p>
+            <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. {{ number_format($yesterdayRevenue, 2) }} EGP yesterday</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_orders" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Orders</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+11.4%</span></div>
             <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalOrders }}</p>
-            <p data-i18n="kpi_orders_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. 2,170 previous period</p>
+            <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">All-time placed orders</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_pend" class="text-label-md text-on-surface-variant dark:text-secondary-container">Pending Orders</span><span data-i18n="action_needed" class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md tabular-nums">Action Needed</span></div>
-            <p class="font-headline text-headline-md text-primary dark:text-accent tabular-nums">7</p>
+            <p class="font-headline text-headline-md text-primary dark:text-accent tabular-nums">{{ $pendingOrders }}</p>
             <p data-i18n="kpi_pend_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">Awaiting kitchen confirmation</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_cust" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Customers</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+6.1%</span></div>
             <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalCustomers }}</p>
-            <p data-i18n="kpi_cust_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">412 repeat monthly diners</p>
+            <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">Registered accounts</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
-            <div class="flex justify-between"><span data-i18n="kpi_prod" class="text-label-md text-on-surface-variant dark:text-secondary-container">Active Products</span><span data-i18n="kpi_cats" class="px-2 py-0.5 rounded-full bg-surface-container-low dark:bg-secondary text-on-surface dark:text-on-secondary text-label-md tabular-nums">8 Categories</span></div>
+            <div class="flex justify-between"><span data-i18n="kpi_prod" class="text-label-md text-on-surface-variant dark:text-secondary-container">Active Products</span><span class="px-2 py-0.5 rounded-full bg-surface-container-low dark:bg-secondary text-on-surface dark:text-on-secondary text-label-md tabular-nums">{{ $totalCategories }} Categories</span></div>
             <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalProducts }}</p>
-            <p data-i18n="kpi_prod_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">2 items low on stock</p>
+            <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">Menu catalog items</p>
           </article>
         </section>
 
@@ -245,11 +242,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="lg:col-span-4 bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-md">
             <h2 data-i18n="chart_cat" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Sales by Category</h2>
+            @php $categorySalesTotal = $salesByCategory->sum('total_sales') ?: 1; @endphp
             <div class="flex flex-col gap-gutter-sm">
-              <div><div class="flex justify-between text-body-sm mb-1"><span>Nigiri</span><span class="tabular-nums">34%</span></div><div class="w-full h-2 rounded-full bg-surface-container-low dark:bg-secondary"><div class="h-2 rounded-full bg-primary" style="width:34%"></div></div></div>
-              <div><div class="flex justify-between text-body-sm mb-1"><span>Special Rolls</span><span class="tabular-nums">28%</span></div><div class="w-full h-2 rounded-full bg-surface-container-low dark:bg-secondary"><div class="h-2 rounded-full bg-accent" style="width:28%"></div></div></div>
-              <div><div class="flex justify-between text-body-sm mb-1"><span>Sushi Sets</span><span class="tabular-nums">22%</span></div><div class="w-full h-2 rounded-full bg-surface-container-low dark:bg-secondary"><div class="h-2 rounded-full bg-secondary dark:bg-secondary-container" style="width:22%"></div></div></div>
-              <div><div class="flex justify-between text-body-sm mb-1"><span>Sashimi</span><span class="tabular-nums">16%</span></div><div class="w-full h-2 rounded-full bg-surface-container-low dark:bg-secondary"><div class="h-2 rounded-full bg-success" style="width:16%"></div></div></div>
+              @forelse ($salesByCategory as $cat)
+                @php $pct = round(($cat->total_sales / $categorySalesTotal) * 100); @endphp
+                <div>
+                  <div class="flex justify-between text-body-sm mb-1">
+                    <span>{{ $cat->category_name }}</span>
+                    <span class="tabular-nums">{{ $pct }}%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-low dark:bg-secondary">
+                    <div class="h-2 rounded-full bg-primary" style="width:{{ $pct }}%"></div>
+                  </div>
+                </div>
+              @empty
+                <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">No category sales yet.</p>
+              @endforelse
             </div>
           </div>
         </section>
@@ -274,22 +282,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-border dark:divide-outline/30">
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-mono-md tabular-nums">#SH-4829</td>
-                    <td class="px-4 py-3 text-body-md">Aiko Sato</td>
-                    <td class="px-4 py-3 text-body-md tabular-nums">3</td>
-                    <td class="px-4 py-3 text-body-md tabular-nums">$59.75</td>
-                    <td class="px-4 py-3"><span data-i18n="st_prep" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md">Preparing</span></td>
-                    <td class="px-4 py-3 text-end"><a href="admin_order_details.html" data-i18n="view_details" class="text-label-md text-primary dark:text-accent hover:underline">View details</a></td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-3 font-mono text-mono-md tabular-nums">#SH-4828</td>
-                    <td class="px-4 py-3 text-body-md">Marcus Chen</td>
-                    <td class="px-4 py-3 text-body-md tabular-nums">2</td>
-                    <td class="px-4 py-3 text-body-md tabular-nums">$86.00</td>
-                    <td class="px-4 py-3"><span data-i18n="st_deliv" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md">Delivered</span></td>
-                    <td class="px-4 py-3 text-end"><a href="admin_order_details.html" data-i18n="view_details" class="text-label-md text-primary dark:text-accent hover:underline">View details</a></td>
-                  </tr>
+                  @forelse ($recentOrders as $order)
+                    <tr>
+                      <td class="px-4 py-3 font-mono text-mono-md tabular-nums">#{{ substr($order->id, 0, 8) }}</td>
+                      <td class="px-4 py-3 text-body-md">{{ $order->user?->name ?? 'Guest' }}</td>
+                      <td class="px-4 py-3 text-body-md tabular-nums">{{ $order->items_count ?? '-' }}</td>
+                      <td class="px-4 py-3 text-body-md tabular-nums">{{ number_format($order->total, 2) }} EGP</td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-md">{{ ucfirst($order->status) }}</span></td>
+                      <td class="px-4 py-3 text-end"><a href="{{ route('orders.show', $order->id) }}" class="text-label-md text-primary dark:text-accent hover:underline">View details</a></td>
+                    </tr>
+                  @empty
+                    <tr>
+                      <td colspan="6" class="px-4 py-6 text-center text-body-md text-on-surface-variant">No recent orders.</td>
+                    </tr>
+                  @endforelse
                 </tbody>
               </table>
             </div>
@@ -297,20 +303,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="xl:col-span-4 bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-md flex flex-col gap-gutter-md">
             <h2 data-i18n="best_sellers" class="font-headline text-title-lg text-on-surface dark:text-on-secondary">Best Sellers</h2>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjeFh2ljvdkaU7jLBgT8ExngHvEd0tzlbUxx4zFU6IwLB4EKw_FIf3tWPTbh84vOinO2Hd5VagspoEVnLgpdxY0URtqXOQAfT6hWmojoSXh0RfFwtDlQ8vd20yGL4suvkLsCfICh_kl68SYmiABlMTgQrOgolhB9YOJ-6k4BLZQu4CA1SScdseMGqFl7IYtKe-x0-6O7ZC9HxCHk8Wk0vyrP2iWQDnHEC46p4nFnr_U37TGDPf" alt="Otoro Nigiri" class="w-12 h-12 rounded object-cover">
-                <div><p class="text-title-sm text-on-surface dark:text-on-secondary">Otoro Bluefin Nigiri</p><p class="text-body-sm text-on-surface-variant dark:text-secondary-container tabular-nums">342 sold</p></div>
+            @forelse ($bestSellers as $item)
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div>
+                    <p class="text-title-sm text-on-surface dark:text-on-secondary">{{ $item->name }}</p>
+                    <p class="text-body-sm text-on-surface-variant dark:text-secondary-container tabular-nums">{{ $item->total_sold }} sold</p>
+                  </div>
+                </div>
+                <span class="text-title-sm text-primary dark:text-accent tabular-nums">{{ number_format($item->total_sold * $item->price, 2) }} EGP</span>
               </div>
-              <span class="text-title-sm text-primary dark:text-accent tabular-nums">$6,156</span>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm">
-                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4llyZYpTOMppOXR-X7YWHGbu69ah5oevMx3eNcx0gI208q_k79LE3N_Wk_OQcUUYuqsE0bHjIB-WoTfbs4QKKSzywi1lACY5_7RSctZWsQRlcKrHeFB3iWYBMtG6t6-aaCmwy24gjZa2YcYKBpvw5KTiXZbCerBAvW7FFnqX4ZRfKDsXGCTIJw8J38OZUZPGNsxn39ANHxmxjluVUmAAB88RoIbaMh56nbzXVgN8-DHEyeLDljjQBx9k" alt="Kyoto Dragon Roll" class="w-12 h-12 rounded object-cover">
-                <div><p class="text-title-sm text-on-surface dark:text-on-secondary">Kyoto Dragon Roll</p><p class="text-body-sm text-on-surface-variant dark:text-secondary-container tabular-nums">289 sold</p></div>
-              </div>
-              <span class="text-title-sm text-primary dark:text-accent tabular-nums">$6,358</span>
-            </div>
+            @empty
+              <p class="text-body-sm text-on-surface-variant dark:text-secondary-container">No sales data yet.</p>
+            @endforelse
           </div>
         </section>
       </main>

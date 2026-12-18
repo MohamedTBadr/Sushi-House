@@ -4,6 +4,9 @@ namespace App\Models\Order;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Identity\User;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'user_id',
@@ -18,4 +21,9 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     //
+    use HasUuids, SoftDeletes;
+
+    public function user(){
+        return $this->belongsTo(User::class);
+    }
 }
