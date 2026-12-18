@@ -146,34 +146,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="showAuthTab(&#39;reset&#39;, this)" data-i18n="tab_reset" class="auth-tab px-3 py-1.5 rounded text-on-surface-variant dark:text-secondary-container hover:text-on-surface dark:hover:text-on-secondary text-label-md">Reset</button>
         </div>
 
+        @if ($errors->any())
+          <div class="mb-4 rounded border border-red-300 bg-red-50 p-3 text-body-sm text-red-700">
+            <ul class="list-disc pl-4">
+              @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
+
         <!-- Login -->
-        <form id="tab-login" onsubmit="event.preventDefault(); window.location.href=&#39;../customer-account/CustomerAccount.html&#39;;" class="auth-panel flex flex-col gap-gutter-md">
+        <form id="tab-login" method="POST" action="{{ route('login') }}" class="auth-panel flex flex-col gap-gutter-md">
+          @csrf
           <h1 data-design-text-token="headline-md" data-i18n="login_title" class="font-headline text-headline-md text-on-surface dark:text-on-secondary">Welcome Back</h1>
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" data-i18n="lbl_email" class="text-label-md text-on-surface dark:text-on-secondary">Email Address</span>
-            <input type="email" required placeholder="aiko.sato@example.com" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+            <input type="email" name="email" value="{{ old('email') }}" required placeholder="aiko.sato@example.com" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" data-i18n="lbl_password" class="text-label-md text-on-surface dark:text-on-secondary">Password</span>
-            <input type="password" required placeholder="••••••••" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+            <input type="password" name="password" required placeholder="••••••••" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
           </label>
           <button type="submit" data-i18n="btn_signin" class="w-full bg-primary text-on-primary py-3 rounded text-label-lg hover:opacity-90">Sign In</button>
         </form>
 
         <!-- Register -->
-        <form id="tab-register" hidden onsubmit="event.preventDefault(); window.location.href=&#39;../customer-account/CustomerAccount.html&#39;;" class="auth-panel flex flex-col gap-gutter-md">
+        <form id="tab-register" hidden method="POST" action="{{ route('register') }}" class="auth-panel flex flex-col gap-gutter-md">
+          @csrf
           <h1 data-design-text-token="headline-md" data-i18n="reg_title" class="font-headline text-headline-md text-on-surface dark:text-on-secondary">Create Account</h1>
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" data-i18n="lbl_name" class="text-label-md text-on-surface dark:text-on-secondary">Full Name</span>
-            <input type="text" required placeholder="Aiko Sato" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Aiko Sato" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" data-i18n="lbl_email" class="text-label-md text-on-surface dark:text-on-secondary">Email Address</span>
-            <input type="email" required placeholder="aiko.sato@example.com" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+            <input type="email" name="email" value="{{ old('email') }}" required placeholder="aiko.sato@example.com" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
           </label>
           <label class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-md" data-i18n="lbl_password" class="text-label-md text-on-surface dark:text-on-secondary">Password</span>
-            <input type="password" required placeholder="Minimum 8 characters" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+            <input type="password" name="password" required placeholder="Minimum 8 characters" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-on-surface dark:text-on-secondary">Confirm Password</span>
+            <input type="password" name="password_confirmation" required placeholder="Confirm password" class="rounded border border-border dark:border-outline/40 bg-surface dark:bg-secondary px-3 py-2.5 text-body-md text-on-surface dark:text-on-secondary">
           </label>
           <button type="submit" data-i18n="btn_create" class="w-full bg-primary text-on-primary py-3 rounded text-label-lg hover:opacity-90">Create Account</button>
         </form>

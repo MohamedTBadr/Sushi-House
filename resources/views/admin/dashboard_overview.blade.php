@@ -118,7 +118,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Persistent Admin Sidebar -->
     <aside id="admin-sidebar" class="w-64 shrink-0 hidden lg:flex flex-col justify-between min-h-[1024px] bg-secondary dark:bg-on-secondary-container text-on-secondary border-e border-border dark:border-outline/30 p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex flex-col gap-gutter-lg">
-        <a href="admin_dashboard_overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2">
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-gutter-sm px-gutter-sm py-2">
           <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-sm">寿</span>
           <div>
             <span data-design-text-token="title-md" data-i18n="brand" class="block font-headline text-title-md text-on-secondary">Sushi House</span>
@@ -127,16 +127,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Navigation">
-          <a href="admin_dashboard_overview.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-i18n="nav_dash">Dashboard</span></a>
+          <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span><span data-i18n="nav_dash">Dashboard</span></a>
           <a href="{{ route('orders.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span><span data-i18n="nav_orders">Orders</span></a>
           <a href="{{ route('products.create') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span><span data-i18n="nav_products">Products</span></a>
           <a href="{{ route('categories.index') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span><span data-i18n="nav_cats">Categories</span></a>
-          <a href="admin_inventory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span><span data-i18n="nav_inv">Inventory</span></a>
-          <a href="admin_customers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span data-i18n="nav_cust">Customers</span></a>
-          <a href="admin_promotions_coupons.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span><span data-i18n="nav_promo">Promotions</span></a>
-          <a href="admin_reviews.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span><span data-i18n="nav_rev">Reviews</span></a>
-          <a href="admin_reports_analytics.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span><span data-i18n="nav_rep">Reports</span></a>
-          <a href="admin_settings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span><span data-i18n="nav_set">Settings</span></a>
+          <a href="{{ route('admin.inventory') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span><span data-i18n="nav_inv">Inventory</span></a>
+          <a href="{{ route('admin.customers') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span><span data-i18n="nav_cust">Customers</span></a>
+          <a href="{{ route('admin.promotions') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_offer</span><span data-i18n="nav_promo">Promotions</span></a>
+          <a href="{{ route('admin.reviews') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span><span data-i18n="nav_rev">Reviews</span></a>
+          <a href="{{ route('admin.reports') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span><span data-i18n="nav_rep">Reports</span></a>
+          <a href="{{ route('admin.settings') }}" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-secondary-container hover:bg-on-surface-variant/20 text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span><span data-i18n="nav_set">Settings</span></a>
         </nav>
       </div>
 
@@ -145,7 +145,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="title-sm" class="text-title-sm text-on-secondary">Kenji Mori</p>
           <p data-design-text-token="body-sm" data-i18n="ops_mgr" class="text-body-sm text-secondary-container">Operations Manager</p>
         </div>
-        <a href="admin_settings.html" data-i18n="prof_set" class="px-3 py-1.5 text-label-md text-secondary-container hover:text-on-secondary">Profile Settings</a>
+        <a href="{{ route('admin.settings') }}" data-i18n="prof_set" class="px-3 py-1.5 text-label-md text-secondary-container hover:text-on-secondary">Profile Settings</a>
         <a href="{{ route('login') }}" data-i18n="logout" class="px-3 py-1.5 text-label-md text-accent hover:underline">Log Out</a>
       </div>
     </aside>
@@ -195,7 +195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md">
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_rev" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Revenue</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+14.2%</span></div>
-            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">$148,920.00</p>
+            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ number_format($totalRevenue, 2) }} EGP</p>
             <p data-i18n="kpi_rev_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. $130,400 previous period</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
@@ -205,7 +205,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_orders" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Orders</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+11.4%</span></div>
-            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">2,418</p>
+            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalOrders }}</p>
             <p data-i18n="kpi_orders_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">vs. 2,170 previous period</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
@@ -215,12 +215,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_cust" class="text-label-md text-on-surface-variant dark:text-secondary-container">Total Customers</span><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-md tabular-nums">+6.1%</span></div>
-            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">1,694</p>
+            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalCustomers }}</p>
             <p data-i18n="kpi_cust_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">412 repeat monthly diners</p>
           </article>
           <article class="bg-surface-container-lowest dark:bg-on-secondary-container rounded-lg border border-border dark:border-outline/30 p-gutter-lg flex flex-col gap-gutter-xs">
             <div class="flex justify-between"><span data-i18n="kpi_prod" class="text-label-md text-on-surface-variant dark:text-secondary-container">Active Products</span><span data-i18n="kpi_cats" class="px-2 py-0.5 rounded-full bg-surface-container-low dark:bg-secondary text-on-surface dark:text-on-secondary text-label-md tabular-nums">8 Categories</span></div>
-            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">46</p>
+            <p class="font-headline text-headline-md text-on-surface dark:text-on-secondary tabular-nums">{{ $totalProducts }}</p>
             <p data-i18n="kpi_prod_sub" class="text-body-sm text-on-surface-variant dark:text-secondary-container">2 items low on stock</p>
           </article>
         </section>

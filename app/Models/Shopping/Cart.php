@@ -1,6 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Shopping;
+
+use App\Models\Catalog\Product;
+use App\Models\Identity\User;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
